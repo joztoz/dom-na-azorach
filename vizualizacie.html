@@ -40,6 +40,7 @@ dialog button:hover{background:#ffffff42}
 <header>
 <h1>Vizualizácie</h1>
 <p>Dom v Santo Amaro na São Jorge. Zábery sú vypočítané priamo z 3D modelu, takže okná, dvere aj nábytok sú na rovnakých miestach.</p>
+<a class="model" href="./#foto-living">Rozhliadnuť sa v 360°</a>
 <a class="model" href="./">Otvoriť 3D model</a>
 </header>
 <main>
@@ -52,14 +53,14 @@ dialog button:hover{background:#ffffff42}
 <figure class="third"><button data-i="spalna"></button><figcaption><b>Spálňa 1</b></figcaption></figure>
 <figure class="third"><button data-i="galeria"></button><figcaption><b>Galéria</b></figcaption></figure>
 <figure class="third"><button data-i="kupelna"></button><figcaption><b>Kúpeľňa</b></figcaption></figure>
-<figure class="third"><button data-i="zapad"></button><figcaption><b>Nízke slnko</b></figcaption></figure>
-<figure class="third"><button data-i="vstup"></button><figcaption><b>Od parkovania</b></figcaption></figure>
+<figure class="third"><button data-i="dvor"></button><figcaption><b>Parkovanie</b></figcaption></figure>
+<figure class="third"><button data-i="vstup"></button><figcaption><b>Vstup</b></figcaption></figure>
 <figure class="third"><button data-i="pivnica"></button><figcaption><b>Pivnica</b>Výška 2 m je odhad</figcaption></figure>
 </main>
-<footer><p>Povrchy, výsadba, výška pivnice a úprava terénu sú ilustračné. Svah a obzor vychádzajú z Copernicus DEM GLO-30.</p></footer>
+<footer><p>Povrchy, výsadba, výška pivnice a úprava terénu sú ilustračné. Svah a obzor vychádzajú z Copernicus DEM GLO-30. Skenované materiály, rastliny a obloha: Poly Haven (CC0).</p></footer>
 <dialog aria-label="Zväčšený záber"><img alt=""><div id="name"></div><button id="prev" aria-label="Predchádzajúci">‹</button><button id="next" aria-label="Ďalší">›</button><button id="close" aria-label="Zavrieť">×</button></dialog>
 <script>
-if(location.protocol==='file:')document.querySelector('a.model').href='Dom na Azorách.html';
+if(location.protocol==='file:')document.querySelectorAll('a.model').forEach(a=>a.href='Dom na Azorách.html'+a.hash);
 const list=[...document.querySelectorAll('main button')],box=document.querySelector('dialog'),big=box.querySelector('img');let at=0;
 const title=b=>b.parentNode.querySelector('b').textContent,src=b=>'vizualizacie/'+b.dataset.i+'.jpg';
 list.forEach((b,i)=>{const m=new Image();m.alt=title(b);if(i>1)m.loading='lazy';m.src=src(b);b.append(m);b.onclick=()=>{show(i);box.showModal()}});
